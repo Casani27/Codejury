@@ -1,0 +1,134 @@
+/* Evaluado Specific Overrides */
+:root {
+    --eval-primary: #10b981; /* Emerald green theme */
+    --eval-dark: #047857;
+}
+
+.sidebar .logo-badge {
+    background: var(--eval-primary);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.upload-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.upload-form input[type="text"],
+.upload-form input[type="url"],
+.upload-form select,
+.upload-form textarea {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px;
+    color: #fff;
+    font-size: 14px;
+    width: 100%;
+}
+
+.upload-form input:focus, .upload-form select:focus, .upload-form textarea:focus {
+    outline: none;
+    border-color: var(--eval-primary);
+}
+
+.files-header {
+    margin: 30px 0 15px;
+    font-size: 16px;
+    color: #94a3b8;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+}
+
+.file-drop-area {
+    background: rgba(15, 23, 42, 0.3);
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+}
+
+.file-drop-area:hover {
+    border-color: var(--eval-primary);
+}
+
+.file-drop-area label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.file-drop-area input[type="file"] {
+    color: #94a3b8;
+}
+
+.btn-submit {
+    width: 100%;
+    background: var(--eval-primary);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-submit:hover {
+    background: var(--eval-dark);
+}
+
+.upload-status {
+    margin-top: 15px;
+    text-align: center;
+    color: var(--eval-primary);
+    font-weight: 500;
+}
+
+.logout-btn {
+    margin-left: auto;
+    margin-right: 20px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.logout-btn:hover { background: #dc2626; }

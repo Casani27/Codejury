@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CódigoJury | Portal Evaluado</title>
+    <link rel="stylesheet" href="styles.css?v=20260319_4">
+    <link rel="stylesheet" href="evaluado.css?v=20260319_4">
+    <style>
+        /* ── Form Overrides ── */
+        .upload-container { max-width: 760px; margin: 0 auto; padding: 30px 20px; }
+        .form-section { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+        .form-section-title { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: #cbd5e1; margin-bottom: 8px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px 14px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px; color: #f1f5f9; font-size: 14px; box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus, textarea:focus, select:focus { outline: none; border-color: #6366f1; }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-group select option { background: #1e293b; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media(max-width:600px) { .form-row { grid-template-columns: 1fr; } }
+        .form-group { margin-bottom: 16px; }
+        .optional-label { color: #64748b; font-weight: 400; font-size: 11px; margin-left: 6px; }
+
+        /* Category Selector */
+        .category-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 4px; }
+        .cat-btn {
+            padding: 16px; border-radius: 14px; border: 2px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04); cursor: pointer; text-align: center;
+            transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 6px;
+            color: #94a3b8;
+        }
+        .cat-btn .cat-icon { font-size: 28px; }
+        .cat-btn .cat-label { font-size: 13px; font-weight: 700; }
+        .cat-btn .cat-sub { font-size: 11px; opacity: 0.7; }
+        .cat-btn.active-app { border-color: #10b981; background: rgba(16,185,129,0.12); color: #10b981; }
+        .cat-btn.active-game { border-color: #8b5cf6; background: rgba(139,92,246,0.12); color: #8b5cf6; }
+
+        /* File upload zone */
+        .file-zone {
+            border: 2px dashed rgba(255,255,255,0.15); border-radius: 12px; padding: 16px 20px;
+            margin-bottom: 14px; transition: border-color 0.2s;
+        }
+        .file-zone:hover { border-color: #6366f1; }
+        .file-zone label { font-size: 13px; font-weight: 600; color: #cbd5e1; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .file-zone .file-sub { font-size: 12px; color: #64748b; margin-bottom: 10px; line-height: 1.5; }
+        .file-zone .input-row { display: flex; flex-direction: column; gap: 8px; }
+        .file-zone input[type="file"] { width: 100%; padding: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #cbd5e1; font-size: 12px; box-sizing: border-box; cursor: pointer; }
+        .file-zone .or-divider { text-align: center; font-size: 11px; color: #475569; }
+        .file-zone input[type="url"] { width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #cbd5e1; font-size: 12px; box-sizing: border-box; }
+        .file-zone input[type="url"]::placeholder { color: #475569; }
+        .file-zone input:focus { outline: none; border-color: #6366f1; }
+
+        /* Game only section */
+        #game-section { display: none; }
+        #game-section.visible { display: block; }
+
+        /* Submit Button */
+        .submit-area { padding: 10px 0 30px; }
+        .btn-submit-main {
+            width: 100%; padding: 16px; background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border: none; border-radius: 14px; color: white; font-size: 16px; font-weight: 700;
+            cursor: pointer; transition: opacity 0.3s, transform 0.15s; display: flex; align-items: center; justify-content: center; gap: 12px;
+        }
+        .btn-submit-main:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-submit-main:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        /* Progress */
+        .progress-wrap { margin-top: 16px; display: none; }
+        .progress-wrap.visible { display: block; }
+        .progress-bar-outer { background: rgba(255,255,255,0.1); border-radius: 8px; height: 8px; overflow: hidden; margin-bottom: 10px; }
+        .progress-bar-inner { height: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); border-radius: 8px; transition: width 0.4s; }
+        .progress-steps { display: flex; flex-direction: column; gap: 4px; }
+        .progress-step { font-size: 12px; color: #94a3b8; display: flex; align-items: center; gap: 8px; }
+        .progress-step.done { color: #10b981; }
+        .progress-step.active { color: #6366f1; font-weight: 600; }
+        .step-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+        /* Tags input display */
+        .tag-hint { font-size: 11px; color: #64748b; margin-top: 5px; }
+
+        .required-badge { color: #f87171; font-size: 11px; margin-left: 4px; }
+        .section-indent { padding-left: 8px; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">⚖</span>
+                <span class="logo-text">CodeJury</span>
+            </div>
+            <span class="logo-badge">Evaluado</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" id="nav-mis-proyectos">
+                <span class="nav-icon">📁</span>
+                <span>Mis Proyectos</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-subir-proyecto">
+                <span class="nav-icon">📤</span>
+                <span>Subir Proyecto</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <span id="user-name">Usuario</span>
+            </div>
+            <button onclick="logout()" class="logout-btn" style="margin-top:12px; width:100%; padding: 8px; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #f87171; border-radius: 8px; cursor:pointer; font-size: 13px; font-weight: 600;">Cerrar Sesión</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+            <h2 id="view-title" style="margin-left:20px; color:white;">Mis Proyectos</h2>
+        </header>
+
+        <!-- View: Mis Proyectos -->
+        <section id="view-proyectos" class="view-section active">
+            <div class="projects-grid" id="projects-grid"></div>
+            <div class="empty-state" id="empty-state" style="display:none;">
+                <span class="empty-icon">📭</span>
+                <h3>Aún no tienes proyectos aquí.</h3>
+                <p>Haz clic en 'Subir Proyecto' para agregar uno.</p>
+            </div>
+            <div class="loading-state" id="loading-state">
+                <div class="spinner"></div>
+                <p>Cargando tus proyectos...</p>
+            </div>
+        </section>
+
+        <!-- View: Subir Proyecto -->
+        <section id="view-upload" class="view-section" style="display:none;">
+            <div class="upload-container">
+                <form id="upload-form">
+
+                    <!-- Información General -->
+                    <div class="form-section">
+                        <div class="form-section-title">📝 Información General</div>
+
+                        <div class="form-group">
+                            <label>Nombre del Proyecto <span class="required-badge">*</span></label>
+                            <input type="text" id="proj-nombre" required placeholder="Ej. Sistema de Asistencias Escolar">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Descripción <span class="required-badge">*</span></label>
+                            <textarea id="proj-desc" required rows="3" placeholder="Describe qué hace el proyecto, qué problema resuelve y cómo funciona..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Miembros del Equipo <span class="required-badge">*</span></label>
+                                <input type="text" id="proj-equipo" required placeholder="Juan Pérez, Ana Gómez, Luis Torres">
+                                <div class="tag-hint">Separa cada nombre con una coma</div>
+                            </div>
+                            <div class="form-group">
+                                <label>Tecnologías <span class="required-badge">*</span></label>
+                                <input type="text" id="proj-tech" required placeholder="React Native, .NET, MongoDB">
+                                <div class="tag-hint">Separa cada tecnología con una coma</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Repositorio <span class="optional-label">(opcional)</span></label>
+                            <input type="url" id="proj-repo" placeholder="https://github.com/usuario/proyecto">
+                        </div>
+                    </div>
+
+                    <!-- Categoría -->
+                    <div class="form-section">
+                        <div class="form-section-title">🏷️ Tipo de Proyecto <span class="required-badge">*</span></div>
+                        <div class="category-selector">
+                            <button type="button" class="cat-btn active-app" id="cat-app" onclick="selectCategory('Aplicacion')">
+                                <span class="cat-icon">📱</span>
+                                <span class="cat-label">Aplicación</span>
+                                <span class="cat-sub">App móvil, web o de escritorio</span>
+                            </button>
+                            <button type="button" class="cat-btn" id="cat-game" onclick="selectCategory('Juego')">
+                                <span class="cat-icon">🎮</span>
+                                <span class="cat-label">Juego</span>
+                                <span class="cat-sub">Videojuego o juego interactivo</span>
+                            </button>
+                        </div>
+                        <input type="hidden" id="proj-cat" value="Aplicacion">
+                    </div>
+
+                    <!-- Archivos del Proyecto -->
+                    <div class="form-section">
+                        <div class="form-section-title">🎬 Video Principal / Pitch <span class="required-badge">*</span></div>
+                        <p style="font-size:13px; color:#94a3b8; margin: -10px 0 16px;">El video de presentación de tu proyecto. Puede ser un pitch o demo completa.</p>
+
+                        <div class="file-zone">
+                            <label>📎 Sube un archivo de video</label>
+                            <div class="file-sub">MP4 o WebM recomendado. Máximo 500 MB. Se sube a Cloudinary para streaming optimizado.</div>
+                            <div class="input-row">
+                                <input type="file" id="proj-video-file" accept="video/mp4,video/webm,video/quicktime">
+                                <div class="or-divider">─── O pega un link de YouTube / Google Drive ───</div>
+                                <input type="url" id="proj-video-url" placeholder="https://www.youtube.com/watch?v=... o https://drive.google.com/file/d/...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Preview — para TODAS las categorías -->
+                    <div class="form-section">
+                        <div class="form-section-title">▶️ Video Preview <span class="optional-label">(recomendado)</span></div>
+                        <p style="font-size:13px; color:#94a3b8; margin: -10px 0 16px;">Video corto que se reproducirá automáticamente en la tarjeta del evaluador, como una vista previa rápida. Debe ser un archivo subido directamente aquí.</p>
+
+                        <div class="file-zone">
+                            <label>📁 Sube el archivo de video preview</label>
+                            <div class="file-sub">Solo archivos locales (MP4 recomendado). Este video se reproduce inline en la app — debe ser un archivo directo, no un link externo.</div>
+                            <input type="file" id="proj-preview-file" accept="video/mp4,video/webm,video/quicktime">
+                        </div>
+                    </div>
+
+                    <!-- Sección extra solo para Juegos -->
+                    <div class="form-section" id="game-section">
+                        <div class="form-section-title">🕹️ Link de Gameplay <span class="optional-label">(solo para juegos)</span></div>
+                        <p style="font-size:13px; color:#94a3b8; margin: -10px 0 16px;">Puedes agregar un link adicional de YouTube o Google Drive mostrando el juego en acción.</p>
+
+                        <div class="file-zone">
+                            <label>🔗 Link externo de gameplay</label>
+                            <div class="file-sub">YouTube o Google Drive solamente. Este link aparece como botón adicional en el panel del evaluador.</div>
+                            <input type="url" id="proj-game-url" placeholder="https://www.youtube.com/watch?v=...">
+                        </div>
+                    </div>
+
+                    <!-- Archivos Complementarios -->
+                    <div class="form-section">
+                        <div class="form-section-title">📎 Archivos Complementarios <span class="optional-label">(opcionales)</span></div>
+
+                        <div class="file-zone">
+                            <label>🖼️ Logo del Proyecto</label>
+                            <div class="file-sub">PNG o JPG. Se muestra en la cabecera de la tarjeta.</div>
+                            <input type="file" id="proj-logo" accept="image/png, image/jpeg, image/jpg">
+                        </div>
+
+                        <div class="file-zone">
+                            <label>📄 Informe / Documentación</label>
+                            <div class="file-sub">PDF con la documentación técnica del proyecto.</div>
+                            <input type="file" id="proj-doc" accept="application/pdf">
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="submit-area">
+                        <button type="submit" class="btn-submit-main" id="btn-submit">
+                            <span>📤</span>
+                            <span id="btn-text">Subir Proyecto</span>
+                        </button>
+
+                        <div class="progress-wrap" id="progress-wrap">
+                            <div class="progress-bar-outer">
+                                <div class="progress-bar-inner" id="progress-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-steps" id="progress-steps"></div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-container" id="toast-container"></div>
+    <script src="evaluado.js?v=20260319_4"></script>
+</body>
+</html>

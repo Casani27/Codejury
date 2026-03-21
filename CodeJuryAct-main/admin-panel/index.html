@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CodeJury - Iniciar Sesión">
+    <title>CodeJury | Acceso al Sistema</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Floating Animated Blobs -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="logo-icon">⚖</span>
+                    <span class="logo-text">CodeJury</span>
+                </div>
+                <p>Bienvenido. Por favor, identifícate.</p>
+            </div>
+
+            <form id="login-form" class="auth-form">
+                <div class="input-group">
+                    <label for="email">Correo Electrónico</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="email" placeholder="ejemplo@gmail.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Contraseña</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="password" placeholder="Tu contraseña" required>
+                        <button type="button" id="toggle-password" class="toggle-password">👁️</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="btn-login">
+                    <span class="btn-text">Iniciar Sesión</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>¿Eres parte del jurado o equipo administrativo?</p>
+                <button type="button" id="btn-admin-bypass" class="btn-text-link">Acceso Especial (Admin)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Password Modal -->
+    <div class="modal-overlay" id="admin-modal">
+        <div class="modal-content admin-auth">
+            <div class="modal-header">
+                <h3>Acceso Administrativo</h3>
+                <button class="modal-close" id="close-admin">✕</button>
+            </div>
+            <div class="modal-body">
+                <p>Introduce la clave maestra para acceder al panel de administración.</p>
+                <div class="input-group">
+                    <input type="password" id="admin-password" placeholder="Clave de administrador" autofocus>
+                </div>
+                <div class="admin-error" id="admin-error">Clave incorrecta</div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-admin">Cancelar</button>
+                <button class="btn-danger" id="confirm-admin">Acceder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="login.js"></script>
+</body>
+</html>
